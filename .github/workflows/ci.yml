@@ -1,0 +1,51 @@
+name: CI
+
+on:
+  push:
+    branches:
+      - master
+      - feature/**
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v7
+
+      - name: Set up JDK 17
+        uses: actions/setup-java@v6
+        with:
+          distribution: temurin
+          java-version: 17
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v6
+
+      - name: Detekt and lint
+        run: ./gradlew detekt lint
+
+      - name: Unit tests
+        run: ./gradlew testDebugUnitTest :core:model:test :core:domain:test
+
+      - name: Coverage report
+        run: ./gradlew koverXmlReport
+
+      - name: Upload coverage report
+        uses: actions/upload-artifact@v7
+        with:
+          name: kover-report
+          path: build/reports/kover/report.xml
+
+      - name: Assemble debug APK
+        run: ./gradlew assembleDebug
+
+      - name: Upload debug APK
+        uses: actions/upload-artifact@v7
+        with:
+          name: debug-apk
+          path: app/build/outputs/apk/debug/*.apk
