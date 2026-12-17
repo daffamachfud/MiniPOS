@@ -1,4 +1,5 @@
 pluginManagement {
+    includeBuild("build-logic")
     repositories {
         google {
             content {
@@ -24,3 +25,14 @@ dependencyResolutionManagement {
 
 rootProject.name = "MiniPOS"
 include(":app")
+include(":core:model")
+include(":core:domain")
+include(":core:data")
+include(":core:database")
+include(":core:network")
+include(":core:designsystem")
+include(":core:testing")
+include(":feature:catalog")
+include(":feature:cart")
+include(":feature:checkout")
+include(":feature:history")

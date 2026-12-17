@@ -15,3 +15,5 @@ Cara membimbing yang saya mau:
 6. Jangan pakai tanda titik koma dan tanda pisah panjang di penjelasan.
 
 Di akhir setiap milestone, buatkan ringkasan: apa yang selesai, link commit atau angka yang bisa saya laporkan sebagai bukti (status CI, persentase coverage), dan apa langkah milestone berikutnya.
+
+HINDARI MELAKUKAN BUILD GRADLE DARI AGENT AI ! jika perlu langkah build gradle atau starting project atau apapun itu, kabari saja!
