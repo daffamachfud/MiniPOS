@@ -3,19 +3,24 @@ package id.daffamachfud.minipos.core.domain.pricing
 import id.daffamachfud.minipos.core.model.Money
 
 object DiscountCalculator {
+    private const val MIN_PERCENT = 0
+    private const val MAX_PERCENT = 100
+
     fun calculate(
         subtotal: Money,
         percent: Int = 0,
         nominal: Money = Money(0),
     ): Money {
-        require(percent in 0..100) { "Discount percent must be between 0 and 100" }
+        require(percent in MIN_PERCENT..MAX_PERCENT) {
+            "Discount percent must be between $MIN_PERCENT and $MAX_PERCENT"
+        }
         require(nominal.amount >= 0) { "Discount nominal must not be negative" }
         require(subtotal.currency == nominal.currency) {
             "Cannot discount Money with different currencies: ${subtotal.currency} and ${nominal.currency}"
         }
 
         val percentDiscount = Money(
-            amount = subtotal.amount * percent / 100,
+            amount = subtotal.amount * percent / MAX_PERCENT,
             currency = subtotal.currency,
         )
         val remaining = subtotal - percentDiscount
