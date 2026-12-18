@@ -1,3 +1,6 @@
 package id.daffamachfud.minipos.core.model
 
-internal object CoreModelModule
+enum class Currency {
+    IDR,
+    USD,
+}
